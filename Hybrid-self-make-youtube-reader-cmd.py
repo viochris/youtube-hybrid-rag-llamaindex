@@ -138,7 +138,7 @@ try:
     # Establish the global Language Model utilizing LiteLLM as a unified proxy router, 
     # equipped with fallback redundancy to ensure high availability.
     Settings.llm = LiteLLM(
-        model="gemini/gemini-2.5-flash",
+        model="gemini/gemini-3.5-flash",
         temperature=0.3,
         # additional_kwargs={
         #     "fallbacks": ["gemini/gemini-3.6-flash", "groq/openai/gpt-oss-20b"],
