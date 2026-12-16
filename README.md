@@ -138,7 +138,7 @@ If RAG, graphs, or rank fusion are new to you, this table explains the terms use
 | **Graph storage** | Neo4j (`Neo4jPropertyGraphStore`) | Stores the nodes, relationships, and embeddings, and serves the graph retrieval |
 | **Retrieval fusion** | `QueryFusionRetriever` (`num_queries=3`, `mode="reciprocal_rerank"`, `similarity_top_k=5`) | Writes the question variants, searches both stores, and merges the results with Reciprocal Rank Fusion |
 | **Reranking** | `SentenceTransformerRerank` (`cross-encoder/ms-marco-MiniLM-L-2-v2`) | Rescores the merged results and keeps the top 3, running locally on the CPU build of `torch` that `requirements.txt` installs |
-| **LLM** | LiteLLM with `gemini/gemini-2.5-flash` (temperature 0.3) | Relationship extraction, question variants, keyword expansion, and answer generation |
+| **LLM** | LiteLLM with `gemini/gemini-3.5-flash` (temperature 0.3) | Relationship extraction, question variants, keyword expansion, and answer generation |
 | **Chat engine** | LlamaIndex `ContextChatEngine` | Retrieves context on every turn and injects it into the prompt |
 | **Conversation memory** | `Memory` + AsyncPG (PostgreSQL) | Persistent chat history across runs |
 | **Observability** | Arize Phoenix (`phoenix.otel`, OpenInference LlamaIndex instrumentor) | Traces of every run |
@@ -162,7 +162,7 @@ Every tunable value lives directly in `Hybrid-self-make-youtube-reader-cmd.py`, 
 | **Graph retriever** | `graph_index.as_retriever(include_text=True, similarity_top_k=5)` | `similarity_top_k=5` is passed on to the graph retrievers, and each retrieved item combines the relationships with the source text they came from |
 | **Fusion retriever** | `QueryFusionRetriever(retrievers=[vector, graph], similarity_top_k=5, num_queries=3, mode="reciprocal_rerank")` | Writes 2 variants of the question, searches 3 queries in both retrievers, merges the lists with Reciprocal Rank Fusion, and keeps the top 5. The LLM is the global one |
 | **Reranker** | `cross-encoder/ms-marco-MiniLM-L-2-v2`, `top_n=3` | Number of merged items (source nodes) that reach the LLM |
-| **LLM** | `gemini/gemini-2.5-flash`, `temperature=0.3` | The model for extraction, question variants, and answers, and its randomness (a lower value gives more focused answers) |
+| **LLM** | `gemini/gemini-3.5-flash`, `temperature=0.3` | The model for extraction, question variants, and answers, and its randomness (a lower value gives more focused answers) |
 | **LLM fallback** | A commented-out block in the script | Model fallback and retries are disabled. The block lists a Gemini model and a Groq model as fallbacks |
 | **Chat mode** | `ContextChatEngine.from_defaults(...)` | Retrieves context on every message |
 | **Chroma collection** | `youtube_hybrid_docs` | Where the transcript vectors are stored |
@@ -361,7 +361,7 @@ The Graph and Hybrid columns follow the setup used in the benchmark repository.
 
 ### 📊 About the Benchmark Repository
 
-[rag-token-benchmark-vector-graph-hybrid](https://github.com/viochris/rag-token-benchmark-vector-graph-hybrid) builds the three architectures end to end on the same YouTube transcript and asks each of them the same three questions, the simple, analytical, and multi-hop ones listed under [Questions to Try](#-questions-to-try). Every turn reports prompt, completion, and total tokens plus an estimated cost in USD. All runs use `gemini-2.5-flash` with fallback disabled, so the model, the source, and the questions stay the same across the three.
+[rag-token-benchmark-vector-graph-hybrid](https://github.com/viochris/rag-token-benchmark-vector-graph-hybrid) builds the three architectures end to end on the same YouTube transcript and asks each of them the same three questions, the simple, analytical, and multi-hop ones listed under [Questions to Try](#-questions-to-try). Every turn reports prompt, completion, and total tokens plus an estimated cost in USD. All runs use `gemini-3.5-flash` with fallback disabled, so the model, the source, and the questions stay the same across the three.
 
 Results from that repository, shown as total tokens and estimated cost:
 
